@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task Manager</title>
+</head>
+<body>
+<h2>Task Manager</h2>
+
+<input id="taskInput" placeholder="Enter Task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<script>
+const API = "http://localhost:5000/tasks";
+
+async function fetchTasks() {
+  const res = await fetch(API);
+  const tasks = await res.json();
+  document.getElementById("taskList").innerHTML =
+    tasks.map(t => `<li>${t.name}</li>`).join("");
+}
+
+async function addTask() {
+  const name = document.getElementById("taskInput").value;
+  await fetch(API, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({name})
+  });
+  fetchTasks();
+}
+
+fetchTasks();
+</script>
+
+</body>
+</html>
